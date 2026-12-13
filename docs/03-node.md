@@ -1,6 +1,6 @@
 # Node-Container (Bitcoin Silver Core)
 
-Stand: Das Image baut die Node **aus dem Quellcode** (fester Commit, MIT-Lizenz), weil es keine ARM64-Binaries gibt. Ob der Bau, der Start auf dem Raspberry Pi 5 und die Blockannahme funktionieren, ist erst durch die Workflows „Node-Image“ und „Regtest gegen echte Node“ belegt (Ergebnis siehe CHANGELOG). Auf dem Pi ist **nichts getestet**.
+Stand: Das Image baut die Node **aus dem Quellcode** (fester Commit, MIT-Lizenz), weil es keine ARM64-Binaries gibt. Im GitHub-Lauf gebaut und gestartet: amd64 und arm64 (Version v31.1.3, siehe `docs/01-messung.md`); im Regtest nahm die amd64-Node drei Blöcke des Pools an. Auf dem **Raspberry Pi 5** ist nichts getestet.
 
 | Datei | Zweck |
 |---|---|
@@ -22,4 +22,4 @@ GitHub Actions bauen jede Architektur **nativ** (amd64 auf `ubuntu-latest`, arm6
 `BTCS_NETWORK` (main/test/regtest), `DBCACHE_MB`, `MAX_CONNECTIONS`, `PRUNE_MB` (0 = aus, sonst mindestens 550), `RPC_ALLOW_IP`.
 
 ## Peers
-Der Entrypoint hilft bei 0 Verbindungen nach, indem er Adressen aus `getnodeaddresses` und (nur Mainnet) die im Quellcode genannten Seed-Adressen per `addnode … onetry` versucht. Das ist gegen eine gefälschte CLI getestet, **nicht** gegen eine echte Node.
+Der Entrypoint hilft bei 0 Verbindungen nach, indem er Adressen aus `getnodeaddresses` und (nur Mainnet) die im Quellcode genannten Seed-Adressen per `addnode … onetry` versucht. Das ist gegen eine gefälschte CLI getestet, **nicht** gegen eine echte Node mit Peers.

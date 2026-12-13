@@ -10,7 +10,7 @@ Eigene Bitcoin-Silver-Full-Node (BTCS, SHA-256) mit Stratum-V1-Solo-Mining-Pool 
 - Keine privaten Schlüssel im Pool: Auszahlung per Coinbase direkt an **deine** Adresse.
 
 ## Status: in Entwicklung (0.1.0)
-Getestet nur gegen eine **simulierte** Node (604 Python-Tests). Ob die gebaute Node im GitHub-Lauf startet und Blöcke des Pools im Regtest annimmt, steht im [CHANGELOG](CHANGELOG.md) und in [`docs/01-messung.md`](docs/01-messung.md); **bis dahin ist es ungeprüft.** **Nicht gelaufen:** Mainnet-Blockbau, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund mit einem Miner. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
+Getestet gegen eine simulierte Node (604 Python-Tests) **und** gegen die selbst gebaute echte Node im Regtest (im GitHub-Lauf: drei vom Pool gefundene Blöcke wurden angenommen, Adress-Prüfung stimmt mit der Node überein; Messwerte in [`docs/01-messung.md`](docs/01-messung.md)). **Nicht gelaufen:** Mainnet-Blockbau, Raspberry Pi, umbrelOS, 5tratumOS, echter Blockfund mit einem Miner. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Offene Prüfungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md).
 
 Es gibt für diese Chain **keine ARM64-Binaries**; das Node-Image wird deshalb aus dem Quellcode gebaut ([`docs/03-node.md`](docs/03-node.md)). Der Quellcode des Forks wurde nicht auf Schadcode geprüft. **Realistisch bleiben:** Laut Webquellen liegt die Netzwerk-Hashrate bei etwa 1–2 PH/s; mit 1,4 TH/s (Schätzung) wäre ein Block rechnerisch alle paar Tage möglich, ein Block ist aber nur wenige Cent wert. Die Zahlen schwanken und sind nicht gemessen.
 

@@ -1,6 +1,6 @@
 # Quellenlage Bitcoin Silver Core (Tag version31.1.3)
 
-**Stand:** Die Werte unten stammen aus dem **gelesenen Quellcode** (`bitcoin-silver/core`, Tag `version31.1.3`, Commit `f9012dd10790de5becfcd5714cea2120f7fff0b2`, 3. Sep 2026), **nicht** aus einer laufenden Node. Die Gegenprobe an der gebauten Node machen die Workflows „Node-Image“ und „Regtest gegen echte Node“ im Repository. Solange deren Ergebnis hier nicht eingetragen ist, gilt alles als **ungemessen**.
+**Stand:** Die Tabelle unten stammt aus dem **gelesenen Quellcode** (`bitcoin-silver/core`, Tag `version31.1.3`, Commit `f9012dd10790de5becfcd5714cea2120f7fff0b2`, 3. Sep 2026). Der Abschnitt „Im GitHub-Lauf gemessen“ darunter zeigt, was die Workflows „Node-Image“ und „Regtest gegen echte Node“ an der **selbst gebauten Node** bestätigt haben.
 
 | Punkt | Wert laut Quellcode (`src/kernel/chainparams.cpp`, `validation.cpp`, `consensus/consensus.h`, `rpc/mining.cpp`) |
 |---|---|
@@ -22,4 +22,11 @@
 
 **Netzwerk (Webquellen, schwankend, nicht gemessen):** Hashrate ca. 1,2 bis 1,8 PH/s, Difficulty ca. 92 bis 120 Mio., Höhe ca. 230.000, aktuelle Belohnung 25 BTCS, Preis um 0,01 US-Dollar. Das README des Projekts nennt eine Difficulty-Anpassung „alle ~96 Blöcke“, im Code stehen 1,5 h = 18 Blöcke; der Pool liest die Difficulty immer aus der Blockvorlage und rechnet nichts davon selbst aus.
 
-**Nicht gemessen:** alles, was eine laufende Node braucht (Blockannahme, Vorlagenform auf Mainnet), Start und Dauer der Synchronisierung auf dem Raspberry Pi 5, Größe der Kette, Verhalten bei Reorgs.
+## Im GitHub-Lauf gemessen (Node aus dem Quellcode gebaut, 13. Dez 2026)
+- Der Bau gelingt auf **amd64 und arm64** (nativer ARM-Runner). `bitcoinsilverd --version`: „BitcoinSilver daemon version v31.1.3“, Unterversion `/BitcoinSilver:31.1.3/`, Protokoll 70016. Alle Bibliotheken werden im Runtime-Image gefunden (amd64 geprüft).
+- Mainnet offline gestartet: Kette `main`, Genesis-Hash `00000ea8e97e04892a03df35947ff0c4df705723f5b18be7cc6456ed16e9788e` (gleich dem Wert im Quellcode).
+- **Adressen:** `scripts/node_address_check.py` fragt `validateaddress` der echten Node ab und vergleicht mit dem Pool. Ergebnis: `B…` (Version 26), `3…`, `bs1q…` (P2WPKH und P2WSH) werden von Node UND Pool akzeptiert und ergeben dasselbe Auszahlscript; Taproot `bs1p…` akzeptiert die Node, der Pool lehnt es bewusst ab; Bitcoin-Adressen (`1…`, `bc1q…`) und DigiByte-Stil `D…` lehnen Node und Pool ab.
+- **Regtest mit zwei verbundenen echten Nodes (amd64):** Der Pool hat mit dem Testminer **drei Blöcke** gefunden; die Node hat sie angenommen (Höhen 1 bis 3, Hash, Nonce, nBits, Merkle-Wurzel, Zeit und Auszahlscript stimmen). Die Fehlerfälle (veränderte Coinbase/Merkle-Wurzel, falsche Nonce, unbekannter Job) wurden abgelehnt, die Blockhöhe blieb unverändert. Der Regtest läuft mit sehr leichtem Ziel (`nBits 207fffff`), nicht mit dem Mainnet-Ziel.
+
+## Nicht gemessen
+Mainnet-Blockbau (`getblocktemplate` auf der synchronisierten Mainnet-Node), Peers und Synchronisierung auf Mainnet, Start und Dauer auf dem Raspberry Pi 5, Größe der Kette, Coinbase-Reife 200 an der Node, Verhalten bei Reorgs, echter Blockfund mit einem Miner.

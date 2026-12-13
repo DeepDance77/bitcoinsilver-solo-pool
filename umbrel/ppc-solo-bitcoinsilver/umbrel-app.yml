@@ -25,7 +25,7 @@ description: >-
     - The pool hands out work only after the node is synchronized and a payout address is set.
     - Open the dashboard through the device IP address so the dashboard shows the right miner address.
     - The dashboard has no password. Only use it inside your home network and never expose its port to the internet.
-    - Status: new software. Block finding was verified against a simulated node only so far; tests against a real Bitcoin Silver node, on mainnet, in Docker and on the Raspberry Pi have not been done yet and are documented in the repository. Check the release notes before you rely on it.
+    - Status: new software. Block finding was verified against a simulated node and a real Bitcoin Silver regtest node (built from source); tests on mainnet, on the Raspberry Pi and with real miners have not been done yet and are documented in the repository. Check the release notes before you rely on it.
 developer: Bitcoin Silver Solo Pool contributors
 website: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool
 repo: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool

@@ -11,10 +11,10 @@ Aufruf auf dem Pi: `curl -s https://raw.githubusercontent.com/<OWNER>/bitcoinsil
 
 | Offen | Status |
 |---|---|
-| Node-Bau aus dem Quellcode, amd64 und arm64 | Workflow „Node-Image“ (Ergebnis siehe CHANGELOG); Start auf dem Pi ungetestet |
-| Vorlagenform, Coinbase (Auszahlung + Witness-Commitment), Blockannahme | Workflow „Regtest gegen echte Node“ (Ergebnis siehe CHANGELOG); Mainnet ungeprüft |
-| Adress-Präfixe (`B…`, `3…`, `bs1…`) | aus dem Quellcode gelesen; Vergleich mit der Node durch `scripts/node_address_check.py` im Workflow; Taproot (`bs1p`) wird abgelehnt |
-| Reife 200 | aus dem Quellcode gelesen (`COINBASE_MATURITY`), ungeprüft |
+| Node-Bau aus dem Quellcode, amd64 und arm64 | **im GitHub-Lauf gelungen** (v31.1.3, `--version`, Mainnet-Genesis stimmt); Start auf dem Pi ungetestet |
+| Vorlagenform, Coinbase (Auszahlung + Witness-Commitment), Blockannahme | **im Regtest gegen die selbst gebaute echte Node geprüft** (3 Blöcke angenommen, Fehlerfälle abgelehnt); Mainnet ungeprüft |
+| Adress-Präfixe (`B…`, `3…`, `bs1…`) | **an der echten Node gemessen** (`validateaddress`, gleiches Script); Taproot (`bs1p`) wird bewusst abgelehnt |
+| Reife 200 | aus dem Quellcode gelesen (`COINBASE_MATURITY`), an der Node ungeprüft |
 | Start des arm64-Binaries auf dem Pi 5 | ungetestet |
 | Synchronisierung auf Mainnet, Peers, Dauer, Größe der Kette | ungetestet |
 | Echter Blockfund | nicht erfolgt |
