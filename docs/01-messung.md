@@ -1,0 +1,25 @@
+# Quellenlage Bitcoin Silver Core (Tag version31.1.3)
+
+**Stand:** Die Werte unten stammen aus dem **gelesenen Quellcode** (`bitcoin-silver/core`, Tag `version31.1.3`, Commit `f9012dd10790de5becfcd5714cea2120f7fff0b2`, 3. Sep 2026), **nicht** aus einer laufenden Node. Die Gegenprobe an der gebauten Node machen die Workflows „Node-Image“ und „Regtest gegen echte Node“ im Repository. Solange deren Ergebnis hier nicht eingetragen ist, gilt alles als **ungemessen**.
+
+| Punkt | Wert laut Quellcode (`src/kernel/chainparams.cpp`, `validation.cpp`, `consensus/consensus.h`, `rpc/mining.cpp`) |
+|---|---|
+| Lizenz | MIT (Datei `COPYING` im Repository) |
+| Basis | Bitcoin Core 31.1 (laut Release-Hinweis zu v31.1.0), CMake-Bau |
+| Programme | `bitcoinsilverd`, `bitcoinsilver-cli` (Ausgabenamen der CMake-Ziele `bitcoind` und `bitcoin-cli`) |
+| Algorithmus | SHA-256d (Standard-Blockhash `HashWriter << Header`) |
+| Blockzeit | 300 s (`nPowTargetSpacing`), Zeitfenster der Anpassung 1,5 h (`nPowTargetTimespan`) |
+| Ports | P2P 10566, RPC 10567 (Mainnet) |
+| Adressen Mainnet | P2PKH Versionsbyte `0x1A` (beginnt mit `B`), P2SH `0x05` (`3…`), Bech32-Präfix `bs` |
+| Adressen Test/Regtest | wie Bitcoin: `111`/`196`, Präfix `tb` bzw. `bcrt` |
+| SegWit / Taproot | von Höhe 0 an aktiv (`SegwitHeight = 0`, Taproot `ALWAYS_ACTIVE`) |
+| Belohnung | 50 BTCS, halbiert alle 210.000 Blöcke; Block 1 zahlt 470.000 BTCS (Initial Security Fund) |
+| Coinbase-Reife | `COINBASE_MATURITY = 200` (Bitcoin: 100) |
+| Coinbase im Blockbau | `node/miner.cpp`: ein Output mit der gesamten Belohnung, plus Witness-Commitment; keine Pflichtausgaben (Konsensregel: nur `bad-cb-amount`, wenn zu viel gezahlt wird) |
+| `getblocktemplate` | verlangt `{"rules":["segwit"]}` (wie Bitcoin Core) |
+| Seeds | `213.165.83.94`, `78.138.45.19`, `109.205.181.171`, `seednode.bitcoinsilver.eu`, `sha256-mining.go.ro` |
+| Fertige Binaries | nur x86_64-Linux und Win64, **kein ARM64** (deshalb Bau aus dem Quellcode) |
+
+**Netzwerk (Webquellen, schwankend, nicht gemessen):** Hashrate ca. 1,2 bis 1,8 PH/s, Difficulty ca. 92 bis 120 Mio., Höhe ca. 230.000, aktuelle Belohnung 25 BTCS, Preis um 0,01 US-Dollar. Das README des Projekts nennt eine Difficulty-Anpassung „alle ~96 Blöcke“, im Code stehen 1,5 h = 18 Blöcke; der Pool liest die Difficulty immer aus der Blockvorlage und rechnet nichts davon selbst aus.
+
+**Nicht gemessen:** alles, was eine laufende Node braucht (Blockannahme, Vorlagenform auf Mainnet), Start und Dauer der Synchronisierung auf dem Raspberry Pi 5, Größe der Kette, Verhalten bei Reorgs.

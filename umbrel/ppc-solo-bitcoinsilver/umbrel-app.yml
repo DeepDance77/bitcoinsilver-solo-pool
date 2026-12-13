@@ -1,0 +1,43 @@
+manifestVersion: 1
+id: ppc-solo-bitcoinsilver
+category: altcoin
+name: Bitcoin Silver Solo Pool
+version: "__VERSION__"
+tagline: Bitcoin Silver full node with your own solo mining pool
+description: >-
+  Bitcoin Silver Solo Pool runs a Bitcoin Silver full node (Bitcoin Silver Core, built from source) and a Stratum V1 solo mining pool for SHA256d miners
+  (Bitaxe, NerdAxe, Antminer, Whatsminer, CGMiner and others) in a single app.
+
+
+  This is real solo mining: there is no pool fee and no shared payout. If one of your miners finds a valid block, the
+  block reward goes straight to the Bitcoin Silver address you enter in the dashboard. The app never asks for or stores private keys.
+
+
+  Miner connection:
+    - URL: `stratum+tcp://<your-device-ip>:9882`
+    - Username: `<your BTCS address>.<worker name>` (or just the worker name if the payout address is set in the dashboard)
+    - Password: anything (e.g. `x`)
+
+
+  Notes:
+    - The node needs to download and verify the whole Bitcoin Silver blockchain first. It is much smaller than the Bitcoin blockchain, but this can still take a while.
+    - Rewards need 200 confirmations (about 17 hours at 5 minutes per block) before they are mature.
+    - The pool hands out work only after the node is synchronized and a payout address is set.
+    - Open the dashboard through the device IP address so the dashboard shows the right miner address.
+    - The dashboard has no password. Only use it inside your home network and never expose its port to the internet.
+    - Status: new software. Block finding was verified against a simulated node only so far; tests against a real Bitcoin Silver node, on mainnet, in Docker and on the Raspberry Pi have not been done yet and are documented in the repository. Check the release notes before you rely on it.
+developer: Bitcoin Silver Solo Pool contributors
+website: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool
+repo: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool
+support: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool/issues
+submitter: Bitcoin Silver Solo Pool contributors
+submission: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool
+dependencies: []
+port: 8786
+icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-bitcoinsilver/icon.svg?rev=2
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  See the project changelog: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool/blob/main/CHANGELOG.md
