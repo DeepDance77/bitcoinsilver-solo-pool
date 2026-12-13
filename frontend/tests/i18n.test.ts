@@ -53,7 +53,7 @@ test("Zahlen, Zeit und Text folgen der Sprache", () => {
     assert.equal(formatBtcs(150_000_000), "1.5 BTCS");
     const v = nodeView(null);
     assert.equal(v.status.text, "Unknown");
-    assert.ok(tr(COIN.payoutHelp).startsWith("Form: an address starting with 1"));
+    assert.ok(tr(COIN.payoutHelp).startsWith("Form: an address starting with B"));
   } finally { setLang("de"); }
   assert.equal(formatNumber(1234567), "1.234.567");
   assert.equal(formatBtcs(150_000_000), "1,5 BTCS");
