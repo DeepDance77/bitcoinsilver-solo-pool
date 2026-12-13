@@ -8,7 +8,7 @@ Dateien: `docker-compose.yml`, `Dockerfile` (Pool), `btcs-node/Dockerfile` (Node
 | Dienst | Image | Aufgabe | Ports (Host) |
 |---|---|---|---|
 | `node` | `btcs-node/Dockerfile` (Bitcoin Silver Core, aus dem Quellcode gebaut, fester Commit) | Bitcoin-Silver-Node, RPC nur intern | 10566 (P2P) |
-| `pool` | `Dockerfile` (mehrstufig: Node baut das Frontend, Python 3.12 läuft) | Stratum, API, Dashboard, SQLite | 9882 (Stratum), 8786 (Dashboard) |
+| `pool` | `Dockerfile` (mehrstufig: Node baut das Frontend, Python 3.12 läuft) | Stratum, API, Dashboard, SQLite | 9882 (Stratum), 8787 (Dashboard) |
 
 Netze: `internal` (`internal: true`, kein Weg nach außen) trägt den RPC zwischen Pool und Node. `edge` trägt P2P und die veröffentlichten Ports. **Der RPC-Port 10567 wird nirgends veröffentlicht.** Die RPC-Zugangsdaten erzeugt der Node beim ersten Start zufällig (`/secrets/node-rpc.env`, Modus 0600, Passwort nie in der Konfiguration oder im Log); beide Container laufen mit UID 1500, damit sie die Datei teilen.
 
@@ -32,7 +32,7 @@ cp .env.example .env            # Werte anpassen; fuer den Bau BTCS_REPO und BTC
 docker compose up -d --build
 docker compose logs pool | tail                  # Dashboard hat kein Passwort
 ```
-Dashboard: `http://<IP>:8786`. Die Node braucht für die erste Synchronisierung viele Stunden bis Tage (je nach Gerät); das Dashboard zeigt den Fortschritt. Der Pool gibt erst Jobs aus, wenn die Node synchron ist und eine Auszahladresse hinterlegt wurde.
+Dashboard: `http://<IP>:8787`. Die Node braucht für die erste Synchronisierung viele Stunden bis Tage (je nach Gerät); das Dashboard zeigt den Fortschritt. Der Pool gibt erst Jobs aus, wenn die Node synchron ist und eine Auszahladresse hinterlegt wurde.
 
 ## Mehrarchitektur-Bau
 ```

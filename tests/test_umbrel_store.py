@@ -54,7 +54,7 @@ class UmbrelStoreTest(unittest.TestCase):
         self.assertEqual(app["manifestVersion"], 1)
         self.assertEqual(app["version"], "1.2.3")                      # als Text (YAML-Zahl waere falsch)
         self.assertIsInstance(app["version"], str)
-        self.assertEqual(app["port"], 8786)
+        self.assertEqual(app["port"], 8787)
         self.assertIn("example-user", app["website"])
 
     def test_compose_wires_proxy_to_the_dashboard_and_hides_rpc(self):
@@ -65,7 +65,7 @@ class UmbrelStoreTest(unittest.TestCase):
         self.assertEqual(svc["app_proxy"]["environment"]["APP_PORT"], app["port"])
         published = [p for s in svc.values() for p in s.get("ports", [])]
         self.assertTrue(all("10567" not in str(p) for p in published), "RPC-Port darf nie veroeffentlicht werden")
-        self.assertEqual(sorted(published), ["10566:10566", "8786:8786", "9882:9882"])
+        self.assertEqual(sorted(published), ["10566:10566", "8787:8787", "9882:9882"])
         for name in ("node", "web"):
             self.assertEqual(svc[name]["user"], "1000:1000")
             self.assertTrue(svc[name]["init"])

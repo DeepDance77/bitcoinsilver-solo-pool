@@ -92,7 +92,7 @@ class Harness:
         self.rt.manager.watch_interval = 0.05
         return self
 
-    async def api(self, method, path, body=None, token="auto", query=None, host="192.168.1.5:8786"):
+    async def api(self, method, path, body=None, token="auto", query=None, host="192.168.1.5:8787"):
         h = {}
         raw = json.dumps(body).encode() if body is not None else None
         return await handle_request(self.rt.service, method, path, query=query, raw_body=raw, headers=h, ip="10.0.0.9", host=host)
@@ -339,7 +339,7 @@ class LiveSettingsTest(Case):
         self.assertEqual(data["node"]["next_reward_btcs"], "17")
         self.assertEqual(data["pool"]["totals"]["miners_online"], 1)
         self.assertTrue(data["payout"]["configured"])
-        st, conn, _ = await h.api("GET", "/api/connection", host="192.168.178.50:8786")
+        st, conn, _ = await h.api("GET", "/api/connection", host="192.168.178.50:8787")
         self.assertEqual(conn["stratum_url"].startswith("stratum+tcp://192.168.178.50:"), True)
 
     async def test_websocket_hub_gets_periodic_overview(self):

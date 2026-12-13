@@ -1,5 +1,5 @@
 # Bitcoin Silver Solo Pool: Node + Pool (Stratum + Dashboard). Start:  cp .env.example .env && docker compose up -d
-# Das Dashboard erreichst du unter http://<IP-des-Geraets>:8786 (kein Passwort).
+# Das Dashboard erreichst du unter http://<IP-des-Geraets>:8787 (kein Passwort).
 # NICHT AUSGEFUEHRT in der Entwicklungsumgebung (kein Docker-Daemon). Die Datei ist mit `docker compose config` auf Gueltigkeit geprueft.
 name: bitcoinsilver-solo-pool
 
@@ -53,7 +53,7 @@ services:
       - secrets:/secrets
     ports:
       - "${STRATUM_PORT:-9882}:9882"      # Miner (der Port im Container bleibt 9882, siehe docs/15-docker.md)
-      - "${DASHBOARD_PORT:-8786}:8786"    # Dashboard (kein Passwort: nur im Heimnetz betreiben)
+      - "${DASHBOARD_PORT:-8787}:8787"    # Dashboard (kein Passwort: nur im Heimnetz betreiben)
     networks: [internal, edge]
     mem_limit: ${POOL_MEM_LIMIT:-512m}
     read_only: true

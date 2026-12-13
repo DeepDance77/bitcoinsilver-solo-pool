@@ -33,7 +33,7 @@ support: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool/issues
 submitter: Bitcoin Silver Solo Pool contributors
 submission: https://github.com/__GITHUB_OWNER__/bitcoinsilver-solo-pool
 dependencies: []
-port: 8786
+port: 8787
 icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-bitcoinsilver/icon.svg?rev=2
 gallery: []
 path: ""

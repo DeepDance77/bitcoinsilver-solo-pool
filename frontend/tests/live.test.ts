@@ -33,7 +33,7 @@ function setup() {
 const last = () => FakeSocket.all[FakeSocket.all.length - 1]!;
 
 test("URL: ws bei http, wss bei https", () => {
-  assert.equal(wsUrlFor({ protocol: "http:", host: "pool.lan:8786" }), "ws://pool.lan:8786/ws");
+  assert.equal(wsUrlFor({ protocol: "http:", host: "pool.lan:8787" }), "ws://pool.lan:8787/ws");
   assert.equal(wsUrlFor({ protocol: "https:", host: "pool.example.org" }), "wss://pool.example.org/ws");
 });
 test("verbindet ohne Anmeldung und sendet nichts", () => {

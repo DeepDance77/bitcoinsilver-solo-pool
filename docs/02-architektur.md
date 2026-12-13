@@ -20,7 +20,7 @@ Entscheidung **Stratum in Python**: gleiche Sprache wie das Backend, `hashlib` r
 
 - `btcs_internal` (Docker-Netz mit `internal: true`): `node` (RPC 10567), `stratum`, `backend`. Der RPC-Port wird **nie** veröffentlicht.
 - `btcs_external`: nur `node` (P2P 10566 ausgehend/eingehend).
-- Veröffentlicht: Stratum (Standard **9882**, einstellbar) und Dashboard (Standard 8786, einstellbar).
+- Veröffentlicht: Stratum (Standard **9882**, einstellbar) und Dashboard (Standard 8787, einstellbar).
 - RPC-Zugangsdaten werden beim ersten Start zufällig erzeugt, liegen im Volume `app-data` (Rechte 0600) und werden nie geloggt.
 
 ## 3. Grundregel: Der Blockweg hängt nicht an Datenbank oder Oberfläche
@@ -64,5 +64,5 @@ RPC-Client und Einheiten (`COIN = 1_000_000`) liegen in `common/btcscommon/` und
 
 - Node-Pruning: Standard wird in Phase 3 nach Messung der Kettengröße entschieden. Mit Pruning sind alte `getblock`-Abfragen nicht möglich, deshalb nutzt die Blockhistorie `getblockheader`.
 - Dashboard ohne Login (ab 0.2.0), geschützt durch Host-/Origin-Prüfung; nur im Heimnetz betreiben.
-- Port 8786 für das Dashboard ist willkürlich gewählt und einstellbar.
+- Port 8787 für das Dashboard ist willkürlich gewählt und einstellbar.
 - Testnet-Adresspräfixe sind noch nicht geprüft.

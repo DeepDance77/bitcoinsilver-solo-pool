@@ -14,13 +14,13 @@ Getestet gegen eine simulierte Node (604 Python-Tests) **und** gegen die selbst 
 
 Es gibt für diese Chain **keine ARM64-Binaries**; das Node-Image wird deshalb aus dem Quellcode gebaut ([`docs/03-node.md`](docs/03-node.md)). Der Quellcode des Forks wurde nicht auf Schadcode geprüft. **Realistisch bleiben:** Laut Webquellen liegt die Netzwerk-Hashrate bei etwa 1–2 PH/s; mit 1,4 TH/s (Schätzung) wäre ein Block rechnerisch alle paar Tage möglich, ein Block ist aber nur wenige Cent wert. Die Zahlen schwanken und sind nicht gemessen.
 
-Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2) auf demselben Pi: eigene Ports (Dashboard 8786, Stratum 9882, P2P 10566 auf dem Host).
+Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2) auf demselben Pi: eigene Ports (Dashboard 8787, Stratum 9882, P2P 10566 auf dem Host).
 
 ## Systemvoraussetzungen
 Raspberry Pi 5 (4 GB, besser 8 GB) mit SSD, oder ein AMD64-/ARM64-Linux-Rechner; Docker mit Compose; ausreichend Speicher für die Blockchain (ab 100 GB frei empfohlen, oder `PRUNE_MB` setzen); Internet für die Node.
 
 ## Installation
-- **Raspberry Pi 5 / Debian / Ubuntu:** [`docs/16-raspberry-pi.md`](docs/16-raspberry-pi.md). Kurzfassung: `cp .env.example .env`, `docker compose up -d`, Dashboard `http://<IP>:8786` (kein Passwort, nur im Heimnetz betreiben).
+- **Raspberry Pi 5 / Debian / Ubuntu:** [`docs/16-raspberry-pi.md`](docs/16-raspberry-pi.md). Kurzfassung: `cp .env.example .env`, `docker compose up -d`, Dashboard `http://<IP>:8787` (kein Passwort, nur im Heimnetz betreiben).
 - **Umbrel:** eigener App-Store, siehe [`docs/18-umbrel.md`](docs/18-umbrel.md).
 - **5tratumOS:** [`docs/17-5tratumos.md`](docs/17-5tratumos.md) (Einbindung fremder Stores ungeklärt).
 

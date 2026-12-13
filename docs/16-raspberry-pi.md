@@ -15,7 +15,7 @@
    - **Fertige Images** (nach Phase 19): `NODE_IMAGE` und `POOL_IMAGE` auf die Images aus der GitHub Container Registry setzen und `docker compose pull`.
    - **Selbst bauen:** `BTCS_REPO` und `BTCS_COMMIT` eintragen (stehen in `btcs-node/versions.env`), danach `docker compose build`. **Achtung:** Die Node wird aus dem Quellcode gebaut; auf dem Pi dauert das sehr lange (ungemessen, vermutlich Stunden) und braucht viel Arbeitsspeicher. Besser die fertigen Images nehmen.
 4. `docker compose up -d`
-5. Im Browser `http://<IP-des-Pi>:8786` öffnen (**über die IP-Adresse**, damit die Verbindungsseite die richtige Adresse vorschlägt), Auszahladresse eintragen (es gibt kein Passwort).
+5. Im Browser `http://<IP-des-Pi>:8787` öffnen (**über die IP-Adresse**, damit die Verbindungsseite die richtige Adresse vorschlägt), Auszahladresse eintragen (es gibt kein Passwort).
 6. Warten, bis die Node synchron ist (Dashboard → Übersicht → Node). Erst dann gibt der Pool Jobs aus.
 7. Miner auf `stratum+tcp://<IP-des-Pi>:9882`, Benutzername `<Adresse>.<Workername>`, Passwort `x` stellen.
 

@@ -39,12 +39,12 @@ class NoPasswordTest(Case):
         self.assertEqual(st, 200)
 
     async def test_foreign_host_names_are_rejected_against_dns_rebinding(self):
-        for host in ("evil.example.com", "evil.example.com:8786", "a.b.c.example.org"):
+        for host in ("evil.example.com", "evil.example.com:8787", "a.b.c.example.org"):
             st, data, _ = await self.env.call("GET", "/api/overview", host=host)
             self.assertEqual((st, data["error"]), (403, "host_not_allowed"), host)
 
     async def test_local_host_names_are_accepted(self):
-        for host in ("192.168.1.5:8786", "10.0.0.2", "localhost:8786", "[::1]:8786", "umbrel", "umbrel.local:8786",
+        for host in ("192.168.1.5:8787", "10.0.0.2", "localhost:8787", "[::1]:8787", "umbrel", "umbrel.local:8787",
                      "5tratumos.local", "pi.lan", None):
             st, _, _ = await self.env.call("GET", "/api/overview", host=host)
             self.assertEqual(st, 200, host)
@@ -59,16 +59,16 @@ class NoPasswordTest(Case):
 
     async def test_cross_site_changes_are_rejected(self):
         body = {"settings": {"coinbase_tag": "/x/"}}
-        host = "192.168.1.5:8786"
-        for hdr in ({"Origin": "http://evil.example.com"}, {"Origin": "http://192.168.1.99:8786"}, {"Origin": "null"},
+        host = "192.168.1.5:8787"
+        for hdr in ({"Origin": "http://evil.example.com"}, {"Origin": "http://192.168.1.99:8787"}, {"Origin": "null"},
                     {"Sec-Fetch-Site": "cross-site"}):
             st, data, _ = await self.env.call("PUT", "/api/settings", body, host=host, headers=hdr)
             self.assertEqual((st, data["error"]), (403, "cross_site"), hdr)
         self.assertNotEqual(self.env.settings.get("coinbase_tag"), "/x/")
 
     async def test_same_origin_and_non_browser_changes_work(self):
-        host = "192.168.1.5:8786"
-        for hdr in ({"Origin": "http://192.168.1.5:8786", "Sec-Fetch-Site": "same-origin"}, {}):
+        host = "192.168.1.5:8787"
+        for hdr in ({"Origin": "http://192.168.1.5:8787", "Sec-Fetch-Site": "same-origin"}, {}):
             st, _, _ = await self.env.call("PUT", "/api/settings", {"settings": {"coinbase_tag": "/ok/"}}, host=host, headers=hdr)
             self.assertEqual(st, 200)
 
@@ -193,7 +193,7 @@ class SettingsApiTest(Case):
 
     async def test_connection_info(self):
         await self.logged_in()
-        st, c, _ = await self.env.call("GET", "/api/connection", host="192.168.178.50:8786")
+        st, c, _ = await self.env.call("GET", "/api/connection", host="192.168.178.50:8787")
         self.assertEqual((st, c["recommended_host"], c["stratum_port"], c["password"]), (200, "192.168.178.50", 9882, "x"))
         self.assertEqual(c["stratum_url"], "stratum+tcp://192.168.178.50:9882")
         self.assertEqual(c["username"], "DEINE_BTCS_ADRESSE.worker1")
@@ -202,7 +202,7 @@ class SettingsApiTest(Case):
         self.assertEqual(c["candidates"][0]["source"], "request-host")
         self.assertIn("stratum+tcp://192.168.178.50:9882", c["miner_config"]["text"])
         await self.env.call("PUT", "/api/settings", {"settings": {"payout_address": ADDR_A, "pool_hostname": "pool.example.org", "stratum_port": 3333}})
-        st, c, _ = await self.env.call("GET", "/api/connection", host="192.168.178.50:8786")
+        st, c, _ = await self.env.call("GET", "/api/connection", host="192.168.178.50:8787")
         self.assertEqual((c["recommended_host"], c["stratum_url"], c["username"]), ("pool.example.org", "stratum+tcp://pool.example.org:3333", f"{ADDR_A.split(':', 1)[-1]}.worker1"))
 
     async def test_connection_info_env_override_and_no_host(self):
