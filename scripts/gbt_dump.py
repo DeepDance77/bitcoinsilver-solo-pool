@@ -29,7 +29,7 @@ def creds(path="/secrets/node-rpc.env"):
             if "=" in ln:
                 k, v = ln.strip().split("=", 1)
                 vals[k] = v
-    return vals["RPC_USER"], vals["RPC_PASSWORD"], int(vals.get("RPC_PORT", "10567"))
+    return vals["RPC_USER"], vals["RPC_PASSWORD"], int(vals.get("RPC_PORT", "10568"))
 
 
 def shorten(obj, depth=0):

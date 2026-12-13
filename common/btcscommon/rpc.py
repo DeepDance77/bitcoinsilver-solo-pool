@@ -78,7 +78,7 @@ class RpcClient:
     @classmethod
     def from_env_file(cls, path: str, host: str, timeout: float = 10.0) -> "RpcClient":
         env = load_env_file(path)
-        port = env.get("RPC_PORT", "10567")
+        port = env.get("RPC_PORT", "10568")
         return cls(f"http://{host}:{port}/", env["RPC_USER"], env["RPC_PASSWORD"], timeout)
 
     def call(self, method: str, params: list | dict | None = None, timeout: float | None = None) -> Any:

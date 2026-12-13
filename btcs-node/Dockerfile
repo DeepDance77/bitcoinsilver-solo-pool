@@ -44,7 +44,7 @@ COPY --chmod=0755 healthcheck.sh /usr/local/bin/healthcheck.sh
 
 USER btcs
 VOLUME ["/data", "/secrets"]
-# P2P 10566 (Mainnet). RPC 10567 wird NIE veroeffentlicht.
+# P2P 10566 (Mainnet). RPC 10568 wird NIE veroeffentlicht.
 EXPOSE 10566
 HEALTHCHECK --interval=60s --timeout=20s --start-period=600s --retries=5 CMD ["/usr/local/bin/healthcheck.sh"]
 ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]

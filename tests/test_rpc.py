@@ -74,10 +74,10 @@ class RpcClientTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = os.path.join(d, "rpc.env")
             with open(p, "w") as fh:
-                fh.write("# kommentar\nRPC_USER=btcspool\nRPC_PASSWORD=abc123\nRPC_PORT=10567\n")
+                fh.write("# kommentar\nRPC_USER=btcspool\nRPC_PASSWORD=abc123\nRPC_PORT=10568\n")
             self.assertEqual(load_env_file(p)["RPC_PASSWORD"], "abc123")
             c = RpcClient.from_env_file(p, "node")
-            self.assertEqual(c.url, "http://node:10567/")
+            self.assertEqual(c.url, "http://node:10568/")
 
     def test_async_call(self):
         import asyncio

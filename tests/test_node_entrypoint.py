@@ -60,7 +60,7 @@ class EntrypointTest(unittest.TestCase):
         r = run({}, self.data, self.sec)
         self.assertEqual(r.returncode, 0, r.stderr)
         line = r.stdout.strip()
-        self.assertIn("-rpcport=10567", line)
+        self.assertIn("-rpcport=10568", line)
         self.assertIn("-rpcbind=0.0.0.0", line)
         for net in ("172.16.0.0/12", "192.168.0.0/16", "10.0.0.0/8"):
             self.assertIn(f"-rpcallowip={net}", line)
@@ -132,7 +132,7 @@ class HealthcheckTest(unittest.TestCase):
             sec = os.path.join(d, "s")
             os.makedirs(sec)
             with open(os.path.join(sec, "node-rpc.env"), "w") as fh:
-                fh.write("RPC_USER=btcspool\nRPC_PASSWORD=pw\nRPC_PORT=10567\n")
+                fh.write("RPC_USER=btcspool\nRPC_PASSWORD=pw\nRPC_PORT=10568\n")
             cli = os.path.join(d, "fakecli")
             with open(cli, "w") as fh:
                 fh.write("#!/bin/sh\n" + cli_body)
@@ -156,6 +156,16 @@ class HealthcheckTest(unittest.TestCase):
     def test_password_is_passed_via_stdin_not_argv(self):
         marker = "#!/bin/sh\ncase \"$*\" in *pw*) echo LEAK; exit 1;; esac\nread l; [ \"$l\" = pw ] || exit 1\nexit 0\n"
         self.assertEqual(self.check(marker.split("\n", 1)[1]), 0)
+
+
+class PortCollisionTest(unittest.TestCase):
+    def test_rpc_port_does_not_collide_with_onion_listener(self):
+        """Echter Fehler in 0.1.1: RPC 10567 = P2P 10566 + 1 (interner Tor-/Onion-Anschluss der Node) -> Node brach beim Start ab."""
+        src = open(os.path.join(os.path.dirname(__file__), "..", "btcs-node", "entrypoint.sh"), encoding="utf-8").read()
+        m = re.search(r"^RPC_PORT=(\d+)", src, re.M)
+        self.assertIsNotNone(m)
+        rpc, p2p = int(m.group(1)), 10566
+        self.assertNotIn(rpc, (p2p, p2p + 1))
 
 
 if __name__ == "__main__":

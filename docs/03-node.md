@@ -15,7 +15,7 @@ GitHub Actions bauen jede Architektur **nativ** (amd64 auf `ubuntu-latest`, arm6
 ## Sicherheit
 - Zufälliges RPC-Passwort, nur in `/secrets/node-rpc.env` (0600); `bitcoinsilver.conf` enthält nur den gesalzenen Hash.
 - Wallet nicht eingebaut und abgeschaltet: keine privaten Schlüssel auf der Node.
-- RPC-Port 10567 wird nie veröffentlicht. Veröffentlicht wird nur P2P 10566.
+- RPC-Port 10568 wird nie veröffentlicht. Veröffentlicht wird nur P2P 10566.
 - Der Quellcode des Forks wurde **nicht auf Schadcode geprüft**. Die Wahl dieses Projekts ist deine Entscheidung; es ist ein kleines Projekt mit wenigen Entwicklern.
 
 ## Einstellungen

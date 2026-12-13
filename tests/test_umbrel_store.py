@@ -64,7 +64,7 @@ class UmbrelStoreTest(unittest.TestCase):
         self.assertEqual(svc["app_proxy"]["environment"]["APP_HOST"], f"{app['id']}_web_1")      # <app-id>_<dienst>_1
         self.assertEqual(svc["app_proxy"]["environment"]["APP_PORT"], app["port"])
         published = [p for s in svc.values() for p in s.get("ports", [])]
-        self.assertTrue(all("10567" not in str(p) for p in published), "RPC-Port darf nie veroeffentlicht werden")
+        self.assertTrue(all("10568" not in str(p) for p in published), "RPC-Port darf nie veroeffentlicht werden")
         self.assertEqual(sorted(published), ["10566:10566", "8787:8787", "9882:9882"])
         for name in ("node", "web"):
             self.assertEqual(svc[name]["user"], "1000:1000")

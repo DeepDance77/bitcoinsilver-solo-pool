@@ -26,7 +26,7 @@ services:
       - node-data:/data
       - secrets:/secrets
     ports:
-      - "${P2P_PORT:-10566}:10566"     # nur P2P. Der RPC-Port 10567 wird NIE veroeffentlicht.
+      - "${P2P_PORT:-10566}:10566"     # nur P2P. Der RPC-Port 10568 wird NIE veroeffentlicht.
     networks: [internal, edge]
     mem_limit: ${NODE_MEM_LIMIT:-2g}
     cap_drop: [ALL]

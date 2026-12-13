@@ -14,7 +14,7 @@ Dateien: `umbrel/umbrel-app-store.yml`, `umbrel/ppc-solo-bitcoinsilver/{umbrel-a
 |---|---|
 | `app_proxy` | von Umbrel eingefügt, leitet auf `web:8787` |
 | `init` | legt `data/node`, `data/pool`, `data/secrets` an und setzt die Rechte (Docker legt fehlende Ordner sonst als root an) |
-| `node` | Bitcoin-Silver-Node, P2P 10566 veröffentlicht, **RPC 10567 nie** |
+| `node` | Bitcoin-Silver-Node, P2P 10566 veröffentlicht, **RPC 10568 nie** |
 | `web` | Pool: Stratum 9882 und Dashboard 8787 (beide veröffentlicht; auf 5tratumOS v0.8.56 gemessen: es startet keinen `app_proxy`, die App-Kachel öffnet `<IP>:8787` direkt; auf umbrelOS umgeht der Port den App-Proxy, das Dashboard hat ein eigenes Passwort) |
 
 Alle Daten (Blockchain, Pool-Datenbank, RPC-Zugangsdaten) liegen unter `${APP_DATA_DIR}/data`. Ein Update tauscht nur die Images; Ordner werden nie gelöscht (vom Test geprüft). Die App startet nach der Installation und nach einem Neustart automatisch (`restart: on-failure`, Umbrel startet seine Apps).

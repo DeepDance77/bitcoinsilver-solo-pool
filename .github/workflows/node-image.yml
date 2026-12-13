@@ -40,6 +40,16 @@ jobs:
           docker run --rm --entrypoint bitcoinsilverd bitcoinsilver-node:ci --version | head -3
           docker run --rm --entrypoint bitcoinsilver-cli bitcoinsilver-node:ci --version | head -2
           docker run --rm --entrypoint sh bitcoinsilver-node:ci -c 'uname -m; ldd /usr/local/bin/bitcoinsilverd | grep -ci "not found" || true'
+      - name: Start mit dem echten Entrypoint (wie im Betrieb, Mainnet, listen=1)
+        run: |
+          docker run -d --name btcsfull -e BTCS_NETWORK=main -e PEER_KICK=0 bitcoinsilver-node:ci
+          sleep 40
+          docker ps --filter name=btcsfull --format '{{.Names}} {{.Status}}'
+          docker logs btcsfull 2>&1 | tail -15
+          test "$(docker inspect -f '{{.State.Running}}' btcsfull)" = "true"
+          docker exec btcsfull /usr/local/bin/healthcheck.sh
+          docker exec btcsfull sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | bitcoinsilver-cli -rpcport=10568 -rpcuser="$u" -stdinrpcpass getblockchaininfo | head -5'
+          docker rm -f btcsfull
       - name: Mainnet offline (Genesis, Ports, Adress-Pruefung gegen den Pool)
         run: |
           docker run -d --name btcsmain --network host --entrypoint sh bitcoinsilver-node:ci -c \

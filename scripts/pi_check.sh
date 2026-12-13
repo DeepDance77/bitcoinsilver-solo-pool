@@ -52,7 +52,7 @@ STATS="$(docker stats --no-stream --format '{{.Name}}: RAM {{.MemUsage}}, CPU {{
 [ -n "$STATS" ] && say "$STATS" | sed 's/^/INFO    /'
 
 # --- Node (ueber die Docker-Schnittstelle, ohne Passwort im Bericht)
-INFO="$(dc exec -T node sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | bitcoin-cli -rpcconnect=127.0.0.1 -rpcport=10567 -rpcuser="$u" -stdinrpcpass getblockchaininfo' 2>&1)"
+INFO="$(dc exec -T node sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | bitcoin-cli -rpcconnect=127.0.0.1 -rpcport=10568 -rpcuser="$u" -stdinrpcpass getblockchaininfo' 2>&1)"
 if printf '%s' "$INFO" | grep -q '"blocks"'; then
   BLK="$(printf '%s' "$INFO" | sed -n 's/.*"blocks": *\([0-9]*\).*/\1/p' | head -n 1)"
   HDR="$(printf '%s' "$INFO" | sed -n 's/.*"headers": *\([0-9]*\).*/\1/p' | head -n 1)"
@@ -68,7 +68,7 @@ PORT_STRATUM="${STRATUM_PORT:-9882}"; PORT_DASH="${DASHBOARD_PORT:-8787}"
 if have ss; then
   ss -ltn 2>/dev/null | grep -q ":$PORT_STRATUM " && ok "Stratum-Port $PORT_STRATUM lauscht" || bad "Stratum-Port $PORT_STRATUM lauscht nicht"
   ss -ltn 2>/dev/null | grep -q ":$PORT_DASH " && ok "Dashboard-Port $PORT_DASH lauscht" || bad "Dashboard-Port $PORT_DASH lauscht nicht"
-  ss -ltn 2>/dev/null | grep -q ":10567 " && bad "RPC-Port 10567 ist auf dem Host erreichbar: er darf NICHT veroeffentlicht sein" || ok "RPC-Port 10567 ist auf dem Host nicht erreichbar"
+  ss -ltn 2>/dev/null | grep -q ":10568 " && bad "RPC-Port 10568 ist auf dem Host erreichbar: er darf NICHT veroeffentlicht sein" || ok "RPC-Port 10568 ist auf dem Host nicht erreichbar"
 else
   info "ss nicht vorhanden: Portpruefung uebersprungen"
 fi

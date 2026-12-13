@@ -1,12 +1,15 @@
 # Änderungen
 
+## 0.1.2
+- **Fehlerbehebung:** Die Node stürzte auf dem Pi direkt nach dem Start ab („Unable to bind to 127.0.0.1:10567 … Failed to listen on any port“), weil der interne RPC-Port 10567 gleich dem Onion-Anschluss der Node (P2P-Port 10566 + 1) war. Der interne RPC-Port ist jetzt **10568** (wird weiterhin nie veröffentlicht). Der Fehler fiel im Test vorher nicht auf, weil dort andere Portnummern liefen; neu: ein Test auf die Port-Regel und ein Rauchtest mit dem echten Entrypoint im Workflow „Node-Image“.
+
 ## 0.1.1
 - Dashboard-Port ist jetzt **8787** statt 8786, weil 8786 bei ControlMyMiner belegt ist. Stratum (9882) und P2P (10566) bleiben. Sonst keine Änderung.
 
 ## 0.1.0
 
 Erste Version des Bitcoin Silver Solo Pools (BTCS). Der Pool-Kern stammt aus dem Bitcoin Solo Pool, die Oberfläche aus den anderen DeepDance-Solo-Pools.
-- Node: **Bitcoin Silver Core** (`bitcoin-silver/core`, Tag version31.1.3, MIT), **aus dem Quellcode gebaut** (es gibt keine ARM64-Binaries), fester Commit, amd64 und arm64 nativ in GitHub Actions. P2P 10566, RPC 10567 (nie veröffentlicht).
+- Node: **Bitcoin Silver Core** (`bitcoin-silver/core`, Tag version31.1.3, MIT), **aus dem Quellcode gebaut** (es gibt keine ARM64-Binaries), fester Commit, amd64 und arm64 nativ in GitHub Actions. P2P 10566, RPC 10568 (nie veröffentlicht).
 - Chain-Parameter aus dem gelesenen Quellcode: Adressen `B…` (Versionsbyte 26), `3…` (P2SH), `bs1q…` (SegWit); Taproot (`bs1p…`) wird vom Pool abgelehnt. Coinbase-Reife **200** Blöcke (nicht 100 wie bei Bitcoin). Ein Coinbase-Output plus Witness-Commitment.
 - Stratum V1, SHA256d. Pool-Ports: Dashboard 8787, Stratum 9882.
 - Dashboard: Kopf „DeepDance Bitcoin Silver Solo Node“, SHA-256-Hinweis, Projekt-Reiter, Spendenzeile, zweisprachig (DE/EN), Icon wie im App Store.

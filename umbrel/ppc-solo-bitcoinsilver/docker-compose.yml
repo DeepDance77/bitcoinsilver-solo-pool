@@ -39,7 +39,7 @@ services:
       - ${APP_DATA_DIR}/data/node:/data
       - ${APP_DATA_DIR}/data/secrets:/secrets
     ports:
-      - "10566:10566"   # nur P2P (Host-Port 10566, weil 10566 und 8334 bei eCash und Bitcoin Cash belegt sind); der RPC-Port 10567 wird nie veroeffentlicht
+      - "10566:10566"   # nur P2P (Host-Port 10566, weil 10566 und 8334 bei eCash und Bitcoin Cash belegt sind); der RPC-Port 10568 wird nie veroeffentlicht
 
   web:
     image: ghcr.io/__GITHUB_OWNER_LC__/bitcoinsilver-solo-pool:v__VERSION__

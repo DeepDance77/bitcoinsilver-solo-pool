@@ -12,7 +12,7 @@ NETWORK="${BTCS_NETWORK:-main}"
 DATA_DIR="${DATA_DIR:-/data}"
 SECRETS_DIR="${SECRETS_DIR:-/secrets}"
 BTCS_BIN="${BTCS_BIN:-bitcoinsilverd}"
-RPC_PORT=10567
+RPC_PORT=10568
 RPC_USER=btcspool
 # Komma-getrennte Netze, die den RPC erreichen duerfen (private Docker-Netze). Der RPC-Port wird nie veroeffentlicht.
 RPC_ALLOW_IP="${RPC_ALLOW_IP:-172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}"

@@ -9,7 +9,7 @@
 | Programme | `bitcoinsilverd`, `bitcoinsilver-cli` (Ausgabenamen der CMake-Ziele `bitcoind` und `bitcoin-cli`) |
 | Algorithmus | SHA-256d (Standard-Blockhash `HashWriter << Header`) |
 | Blockzeit | 300 s (`nPowTargetSpacing`), Zeitfenster der Anpassung 1,5 h (`nPowTargetTimespan`) |
-| Ports | P2P 10566, RPC 10567 (Mainnet) |
+| Ports | P2P 10566, RPC 10568 (Mainnet) |
 | Adressen Mainnet | P2PKH Versionsbyte `0x1A` (beginnt mit `B`), P2SH `0x05` (`3…`), Bech32-Präfix `bs` |
 | Adressen Test/Regtest | wie Bitcoin: `111`/`196`, Präfix `tb` bzw. `bcrt` |
 | SegWit / Taproot | von Höhe 0 an aktiv (`SegwitHeight = 0`, Taproot `ALWAYS_ACTIVE`) |

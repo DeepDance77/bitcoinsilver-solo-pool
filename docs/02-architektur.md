@@ -18,7 +18,7 @@ Entscheidung **Stratum in Python**: gleiche Sprache wie das Backend, `hashlib` r
 
 ## 2. Netze und Ports
 
-- `btcs_internal` (Docker-Netz mit `internal: true`): `node` (RPC 10567), `stratum`, `backend`. Der RPC-Port wird **nie** veröffentlicht.
+- `btcs_internal` (Docker-Netz mit `internal: true`): `node` (RPC 10568), `stratum`, `backend`. Der RPC-Port wird **nie** veröffentlicht.
 - `btcs_external`: nur `node` (P2P 10566 ausgehend/eingehend).
 - Veröffentlicht: Stratum (Standard **9882**, einstellbar) und Dashboard (Standard 8787, einstellbar).
 - RPC-Zugangsdaten werden beim ersten Start zufällig erzeugt, liegen im Volume `app-data` (Rechte 0600) und werden nie geloggt.

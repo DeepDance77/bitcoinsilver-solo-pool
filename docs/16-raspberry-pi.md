@@ -23,7 +23,7 @@
 ```
 sh scripts/pi_check.sh pi-bericht.txt
 ```
-Der Bericht prüft Architektur, RAM, Datenträger (keine SD-Karte), Temperatur/Drosselung, Docker, Container-Zustand und Neustarts, RAM-/CPU-Verbrauch, Node-Synchronisierung, offene Ports (Stratum und Dashboard offen, **RPC-Port 10567 nicht erreichbar**) und die Dashboard-API. Er enthält keine Passwörter und ändert nichts. Bei Fehlern bitte den Bericht schicken.
+Der Bericht prüft Architektur, RAM, Datenträger (keine SD-Karte), Temperatur/Drosselung, Docker, Container-Zustand und Neustarts, RAM-/CPU-Verbrauch, Node-Synchronisierung, offene Ports (Stratum und Dashboard offen, **RPC-Port 10568 nicht erreichbar**) und die Dashboard-API. Er enthält keine Passwörter und ändert nichts. Bei Fehlern bitte den Bericht schicken.
 
 ## Langzeittest (Auftrag: Stabilität)
 Empfohlen: 7 Tage Dauerbetrieb mit mindestens einem Miner, danach `pi_check.sh` erneut ausführen und vergleichen: RAM des Pool-Containers (`docker stats`), Neustart-Zähler der Container, Größe der Log- und Datenbankdateien (`docker system df -v`), Datenbankintegrität (`/api/health` im Dashboard, angemeldet). Stromausfall-Test: Netzstecker ziehen, wieder einstecken; erwartet wird, dass alles ohne erneute Synchronisierung zurückkommt (Node kann den Blockindex prüfen, das dauert einige Minuten).
