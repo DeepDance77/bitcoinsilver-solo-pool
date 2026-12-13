@@ -45,6 +45,8 @@ jobs:
           docker run -d --name btcsmain --network host --entrypoint bitcoinsilverd bitcoinsilver-node:ci \
             -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 -port=19022 -connect=0 -listen=0 -dnsseed=0 -fixedseeds=0
           for i in $(seq 1 30); do docker exec btcsmain bitcoinsilver-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo >/dev/null 2>&1 && break; sleep 2; done
+          docker ps -a --filter name=btcsmain --format '{{.Names}} {{.Status}}'
+          docker logs btcsmain 2>&1 | tail -30 || true
           docker exec btcsmain bitcoinsilver-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo | head -12
           docker exec btcsmain bitcoinsilver-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockhash 0
           docker exec btcsmain bitcoinsilver-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getnetworkinfo | head -8
