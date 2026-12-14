@@ -427,7 +427,6 @@ export const EN: Record<string, string> = {
   "Adresse beginnt mit p (P2SH)": "Address starts with p (P2SH)",
   "Bech32 (SegWit, P2WPKH)": "Bech32 (SegWit, P2WPKH)",
   "Bech32 (SegWit, P2WSH)": "Bech32 (SegWit, P2WSH)",
-  "Die Blockbelohnung wird direkt an diese Adresse gezahlt. Der Pool kennt keine privaten Schlüssel, die Wallet bleibt allein bei dir. Eine Auszahlung gilt erst als möglich, wenn die Node den Block angenommen hat, und als reif nach 201 Bestätigungen (Mainnet).": "The block reward is paid directly to this address. The pool knows no private keys; the wallet stays with you alone. A payout is only possible once the node has accepted the block, and counts as mature after 201 confirmations (mainnet).",
   "Proof-of-Stake": "Proof-of-Stake",
   "Proof-of-Work": "Proof-of-Work",
   "Form: Adresse, die mit B (P2PKH), 3 (P2SH) oder bs1q (SegWit) beginnt. Taproot-Adressen (bs1p) werden abgelehnt, solange sie nicht geprüft sind.": "Form: an address starting with B (P2PKH), 3 (P2SH) or bs1q (SegWit). Taproot addresses (bs1p) are rejected until they are verified.",
