@@ -25,7 +25,7 @@ export function Blocks() {
   const rows = blockRows(res.data.blocks);
   return (
     <Panel title={tr("Blockhistorie")} actions={<span className="note">{tr("{n} Einträge", { n: formatNumber(res.data.total) })}</span>}>
-      <p className="note">{tr("Ein Block gilt erst als gefunden, wenn die Node ihn angenommen hat. „Zur Node übermittelt“ ist noch keine Annahme. Die Belohnung ist nach 501 Bestätigungen (Mainnet) auszahlbar.")}</p>
+      <p className="note">{tr("Ein Block gilt erst als gefunden, wenn die Node ihn angenommen hat. „Zur Node übermittelt“ ist noch keine Annahme. Die Belohnung ist nach 201 Bestätigungen (Mainnet) auszahlbar.")}</p>
       <Table
         head={[{ text: tr("Höhe"), num: true }, { text: "Hash" }, { text: tr("Gefunden") }, { text: "Worker" }, { text: tr("Belohnung"), num: true }, { text: tr("Auszahladresse") }, { text: tr("Einreichung") }, { text: tr("Bestätigungen"), num: true }, { text: tr("Auszahlung") }, { text: "" }]}
         rows={rows.map((b) => [

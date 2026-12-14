@@ -137,7 +137,7 @@ test("Reife-Text: nie 'bezahlt' vor der Reife", () => {
   const base = fx.blocks().blocks[0]!;
   const mk = (o: Partial<Block>): Block => ({ ...base, ...o });
   assert.equal(maturityText(mk({ payout_status: "none", blocks_to_maturity: null })), DASH);
-  assert.match(maturityText(mk({ payout_status: "immature", blocks_to_maturity: 499, confirmations: 2, maturity_confirmations: 501 })), /Noch 499 Blöcke \(2 von 501/);
+  assert.match(maturityText(mk({ payout_status: "immature", blocks_to_maturity: 199, confirmations: 2, maturity_confirmations: 201 })), /Noch 199 Blöcke \(2 von 201/);
   assert.equal(maturityText(mk({ payout_status: "mature", blocks_to_maturity: 0 })), "Reif, auszahlbar");
   const rejected = blockRows([mk({ status: "rejected", payout_status: "none", blocks_to_maturity: null, confirmations: null, reject_reason: "CheckBlock failed (-100): bad-cb-amount" })])[0]!;
   assert.deepEqual([rejected.status.tone, rejected.payout.text, rejected.confirmations, rejected.reason], ["bad", "Keine Auszahlung", DASH, "CheckBlock failed (-100): bad-cb-amount"]);

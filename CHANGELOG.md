@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.1.3
+- **Fehlerbehebung (Anzeige):** Auf dem Reiter „Blöcke" und in den englischen Texten stand „501 Bestätigungen" (Rest aus einer anderen Coin-Vorlage). Richtig sind **201** (Reife 200 Blöcke), wie es der Pool intern rechnet. Nur die Anzeige war falsch.
+
 ## 0.1.2
 - **Fehlerbehebung:** Die Node stürzte auf dem Pi direkt nach dem Start ab („Unable to bind to 127.0.0.1:10567 … Failed to listen on any port“), weil der interne RPC-Port 10567 gleich dem Onion-Anschluss der Node (P2P-Port 10566 + 1) war. Der interne RPC-Port ist jetzt **10568** (wird weiterhin nie veröffentlicht). Der Fehler fiel im Test vorher nicht auf, weil dort andere Portnummern liefen; neu: ein Test auf die Port-Regel und ein Rauchtest mit dem echten Entrypoint im Workflow „Node-Image“.
 
