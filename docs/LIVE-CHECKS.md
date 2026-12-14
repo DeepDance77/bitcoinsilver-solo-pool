@@ -2,6 +2,12 @@
 
 Die Mining-Funktion ist **nicht als produktionsreif freigegeben**.
 
+## Im Mainnet gemeldet (Betreiber, Stand 2026-12-14)
+- [x] **Echter Blockfund im Mainnet mit einem echten Miner.** Quelle: Meldung des Betreibers im Chat, **ohne Blockhash, Höhe oder Foto**; von uns nicht nachgeprüft. Ob die Auszahlung schon da ist, wurde nicht gemeldet: Die Belohnung wird erst nach 200 Bestätigungen (rund 17 Stunden bei 300-s-Blöcken) auf der Adresse nutzbar.
+- Dadurch sinngemäß mit erledigt (ohne Messwerte): Sync der Node auf dem Pi, Mainnet-Blockvorlage, Blockbau, Annahme durch die Node.
+- Noch offen für diesen Pool: Auszahlung nach Reife bestätigen (Adresse `B…`/`bs1q…` im Explorer prüfen), Reorg-Verhalten, Langzeitbetrieb, Neustarts.
+- Der Eintrag gilt nur für Bitcoin Silver, nicht für die anderen Pools.
+
 Reihenfolge nach dem Start der Node (synchron):
 1. `scripts/gbt_dump.py`: zeigt die rohe Blockvorlage und ob der Pool sie versteht. **Ausgabe schicken**, falls etwas nicht passt.
 2. `scripts/mainnet_proposal_check.py --address <deine Adresse>`: baut einen Block mit Nonce 0 und lässt die Node prüfen (nichts wird eingereicht). Erwartung „GÜLTIG"; die Gegenproben müssen abgelehnt werden.
